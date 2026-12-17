@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Bell, Settings as SettingsIcon } from 'lucide-react'
 import Timer from './components/Timer'
 import TaskList from './components/TaskList'
 import SoundPanel from './components/SoundPanel'
@@ -26,9 +25,7 @@ export default function App() {
   const [settings, setSettings] = useState<TimerSettings>(loadSettings)
   const [showSettings, setShowSettings] = useState(false)
   const [lang, setLang] = useState<'en' | 'zh'>('en')
-  const [notificationPermission, setNotificationPermission] = useState<
-    'default' | 'granted' | 'denied'
-  >('default')
+  const [notificationPermission, setNotificationPermission] = useState<'default' | 'granted' | 'denied'>('default')
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -76,7 +73,6 @@ export default function App() {
     pause,
     reset,
     skip,
-    switchMode,
     setMode,
   } = useTimer(settings, 'FOCUS', onTimerComplete)
 
@@ -105,14 +101,23 @@ export default function App() {
     }
   }, [playing, toggleSound])
 
-  const handleRequestPermission = async () => {
+  const handleRequestPermission = useCallback(async () => {
     const perm = await (window as any).electronAPI?.requestNotificationPermission()
-    setNotificationPermission(perm)
-  }
+    setNotificationPermission(perm ?? 'default')
+  }, [])
 
   useEffect(() => {
     handleRequestPermission()
   }, [handleRequestPermission])
+
+  const modeDurationMinutes =
+    mode === 'FOCUS'
+      ? settings.focusMinutes
+      : mode === 'SHORT_BREAK'
+      ? settings.shortBreakMinutes
+      : settings.longBreakMinutes
+
+  const selectedTask = tasks.find((task) => task.id === selectedTaskId)
 
   return (
     <div className="app">
@@ -127,6 +132,7 @@ export default function App() {
         <Timer
           mode={mode}
           timeLeft={timeLeft}
+          modeDuration={modeDurationMinutes * 60}
           isRunning={isRunning}
           pomodoroCount={pomodoroCount}
           sessionPomodoros={sessionPomodoros}
@@ -135,8 +141,8 @@ export default function App() {
           pause={pause}
           reset={reset}
           skip={skip}
-          switchMode={switchMode}
           setMode={setMode}
+          selectedTask={selectedTask?.text}
         />
         <aside className="sidebar">
           <TaskList

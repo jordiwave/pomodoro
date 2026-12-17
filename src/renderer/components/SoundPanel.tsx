@@ -1,4 +1,4 @@
-import { Volume2, VolumeX } from 'lucide-react'
+import { Headphones, Volume2, VolumeX } from 'lucide-react'
 import { SoundItem } from '../types'
 
 interface SoundPanelProps {
@@ -18,8 +18,16 @@ export default function SoundPanel({
 }: SoundPanelProps) {
   return (
     <section className="panel">
-      <div className="panel-title">
-        <span>🎵</span> White Noise
+      <div className="panel-heading">
+        <div className="panel-title">
+          <span className="panel-icon">
+            <Headphones size={18} />
+          </span>
+          <div>
+            <h2>Ambient sounds</h2>
+            <p>Build your focus atmosphere</p>
+          </div>
+        </div>
       </div>
       <div className="sound-list">
         {sounds.map((sound) => {
@@ -28,7 +36,8 @@ export default function SoundPanel({
           return (
             <div key={sound.id} className="sound-row">
               <span className="sound-label">
-                {sound.icon} {sound.label}
+                <span className="sound-emoji" aria-hidden="true">{sound.icon}</span>
+                {sound.label}
               </span>
               <button
                 className={`sound-toggle ${isPlaying ? 'active' : ''}`}
@@ -37,6 +46,7 @@ export default function SoundPanel({
                 }
                 aria-pressed={isPlaying}
                 title={isPlaying ? 'Stop' : 'Play'}
+                aria-label={`${isPlaying ? 'Stop' : 'Play'} ${sound.label}`}
               />
               <input
                 type="range"
@@ -47,6 +57,7 @@ export default function SoundPanel({
                 onChange={(e) => onVolumeChange(sound.id, parseFloat(e.target.value))}
                 className="volume"
                 disabled={!isPlaying}
+                aria-label={`${sound.label} volume`}
               />
               {!isPlaying && <VolumeX size={14} className="muted-icon" />}
               {isPlaying && <Volume2 size={14} className="muted-icon" />}
@@ -54,8 +65,8 @@ export default function SoundPanel({
           )
         })}
       </div>
-      <div className="count">
-        Click any sound to toggle it on/off. Adjust volume with the slider.
+      <div className="panel-footer sound-hint">
+        Mix sounds and adjust their volume as needed.
       </div>
     </section>
   )

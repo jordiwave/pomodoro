@@ -1,4 +1,4 @@
-import { Settings as SettingsIcon, Bell, Mail } from 'lucide-react'
+import { Settings as SettingsIcon, Bell } from 'lucide-react'
 
 interface NavbarProps {
   lang: string
@@ -19,7 +19,10 @@ export default function Navbar({
     <nav className="navbar">
       <div className="brand">
         <div className="tomato" aria-hidden="true" />
-        <span>WebPomodoro</span>
+        <div className="brand-copy">
+          <span>Pomodoro</span>
+          <small>Focus, rest, repeat.</small>
+        </div>
       </div>
       <div className="nav-right">
         <button

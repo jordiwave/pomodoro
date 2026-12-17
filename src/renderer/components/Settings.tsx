@@ -1,3 +1,4 @@
+import { Settings as SettingsIcon, X } from 'lucide-react'
 import { TimerSettings } from '../types'
 
 interface SettingsProps {
@@ -12,12 +13,31 @@ export default function Settings({
   onClose,
 }: SettingsProps) {
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-overlay" onClick={onClose} role="presentation">
+      <div
+        className="modal"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
         <div className="modal-header">
-          <h2>⚙️ Settings</h2>
-          <button className="btn-close" onClick={onClose} title="Close">
-            ✕
+          <div className="modal-title-group">
+            <span className="modal-icon">
+              <SettingsIcon size={20} />
+            </span>
+            <div>
+              <h2 id="settings-title">Timer settings</h2>
+              <p>Shape a rhythm that works for you.</p>
+            </div>
+          </div>
+          <button
+            className="btn-close"
+            onClick={onClose}
+            title="Close"
+            aria-label="Close settings"
+          >
+            <X size={18} />
           </button>
         </div>
         <div className="setting-row">
@@ -79,13 +99,16 @@ export default function Settings({
         </div>
         <div className="setting-row">
           <label>Auto-start next round</label>
-          <input
-            type="checkbox"
-            checked={settings.autoStart}
-            onChange={(e) =>
-              onChange({ ...settings, autoStart: e.target.checked })
-            }
-          />
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={settings.autoStart}
+              onChange={(e) =>
+                onChange({ ...settings, autoStart: e.target.checked })
+              }
+            />
+            <span aria-hidden="true" />
+          </label>
         </div>
         <div className="modal-actions">
           <button className="btn btn-outline" onClick={onClose}>
