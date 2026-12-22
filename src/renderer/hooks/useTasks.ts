@@ -3,15 +3,20 @@ import { Task } from '../types'
 
 const KEY = 'pomodoro_tasks'
 
-export function useTasks() {
-  const [tasks, setTasks] = useState<Task[]>([])
+function loadTasks(): Task[] {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return []
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY)
-      if (raw) setTasks(JSON.parse(raw))
-    } catch {}
-  }, [])
+    const parsed: unknown = JSON.parse(raw)
+    return parsed as Task[]
+  } catch {
+    return []
+  }
+}
+
+export function useTasks() {
+  const [tasks, setTasks] = useState<Task[]>(loadTasks)
 
   useEffect(() => {
     try {
